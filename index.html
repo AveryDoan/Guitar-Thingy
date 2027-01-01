@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plucklight</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%231450d8'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header>
+    <span class="brand">Plucklight</span>
+    <nav>
+      <button data-screen="song">Song</button>
+      <button data-screen="tune">Tune</button>
+      <button data-screen="practice">Practise</button>
+      <button data-screen="results">Results</button>
+    </nav>
+  </header>
+  <main>
+    <section id="song">
+      <h1>Pick a song, tune up, then play at your own pace.</h1>
+      <p class="lead">The tab waits until you play the right note.</p>
+      <div class="actions">
+        <button id="use-demo" class="primary">Practise “Ode to Joy”</button>
+        <button id="use-duet">Practise with bass notes</button>
+        <label class="file">Open a Guitar Pro or MusicXML file
+          <input id="file" type="file" accept=".gp,.gp3,.gp4,.gp5,.gpx,.xml,.musicxml,.mxl" />
+        </label>
+      </div>
+      <div id="file-options" hidden>
+        <label id="track-row">Track <select id="track"></select></label>
+        <label id="octave-row" class="check"><input id="octave" type="checkbox" />
+          Play an octave lower (tick this if the notes sit too high on the neck)</label>
+      </div>
+      <p id="song-status" role="status"></p>
+      <p class="fine">Your file and your playing stay on this computer. Nothing is uploaded or recorded.</p>
+    </section>
+
+    <section id="tune" hidden>
+      <h1>Tune your guitar</h1>
+      <button id="tune-start" class="primary">Start tuner</button>
+      <p id="tune-status" role="status">Press Start, then pluck one string at a time.</p>
+      <div class="tune-note" id="tune-note">–</div>
+      <div class="meter" aria-hidden="true"><div class="meter-zero"></div><div class="meter-needle" id="needle"></div></div>
+      <p class="tune-advice" id="tune-advice">&nbsp;</p>
+      <ul class="strings" id="strings"></ul>
+    </section>
+
+    <section id="practice" hidden>
+      <div class="cue">
+        <div class="cue-note" id="cue-note">E</div>
+        <div class="cue-where">
+          <p class="cue-position" id="cue-position"></p>
+          <p class="cue-next" id="cue-next"></p>
+        </div>
+        <div class="fretboard" id="fretboard"></div>
+      </div>
+      <p class="heard" id="heard" role="status"></p>
+      <div class="controls">
+        <button id="start" class="primary">Start</button>
+        <button id="back">Back</button>
+        <button id="skip">Skip</button>
+        <button id="restart">Restart</button>
+        <button id="finish">See results</button>
+        <label class="slider">Microphone sensitivity
+          <input id="sensitivity" type="range" min="0" max="100" value="60" />
+        </label>
+      </div>
+      <div class="level" aria-hidden="true"><div id="level"></div></div>
+      <div class="tab" id="tab"></div>
+    </section>
+
+    <section id="results" hidden>
+      <h1>Results</h1>
+      <div id="report"></div>
+      <button id="again" class="primary">Practise again</button>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
